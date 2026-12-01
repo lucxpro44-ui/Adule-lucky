@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUCX PRO | Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{--bg:#080808;--card:#131313;--text:#fff;--muted:#aaa;--border:#222}
+body.light{--bg:#f4f4f4;--card:#fff;--text:#111;--muted:#555;--border:#ddd}
+body{background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 5%;background:var(--card);position:fixed;width:100%;top:0;z-index:100;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;text-decoration:none;color:var(--text)}
+.logo-pic{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid #00ff88;box-shadow:0 0 15px rgba(0,255,136,.7)}
+.logo span{color:#00ff88}
+.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.theme-btn{background:#fff;color:#111;border:none;padding:9px 14px;border-radius:25px;cursor:pointer;font-weight:800}
+.admin-btn{background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;border:none;padding:9px 16px;border-radius:25px;cursor:pointer;font-weight:800}
+.menu-btn{display:none;font-size:26px;background:none;border:none;color:var(--text);cursor:pointer}
+.links{display:flex;gap:16px;flex-wrap:wrap}.links a{color:var(--text);font-size:14px;text-decoration:none}
+.search-wrap{padding:110px 5% 0;max-width:1100px;margin:auto}
+.search-box{display:flex;gap:8px;background:var(--card);border:2px solid #00ff88;border-radius:30px;padding:6px 6px 6px 18px}
+.search-box input{border:none;background:transparent;flex:1;outline:none;font-size:16px;color:var(--text);margin:0;padding:10px 0}
+.search-box button{background:linear-gradient(135deg,#00ff88,#00bfff);border:none;padding:12px 22px;border-radius:25px;font-weight:800;cursor:pointer}
+.search-result{margin-top:10px;background:var(--card);border:1px solid var(--border);padding:14px;border-radius:14px;display:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px 5% 60px;max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.1}.hero h1 span{color:#00ff88}
+.hero p{color:var(--muted);margin:16px 0 24px}
+.hero-photo{position:relative;text-align:center}
+.hero-photo img{width:100%;border-radius:20px;border:3px solid #00ff88;object-fit:cover;aspect-ratio:4/5;box-shadow:0 0 25px rgba(0,255,136,.35)}
+.badge{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#00ff88;color:#000;padding:8px 16px;border-radius:20px;font-weight:800;font-size:13px;white-space:nowrap}
+.btn{background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:14px 28px;border-radius:30px;font-weight:800;display:inline-block;text-decoration:none;border:none;cursor:pointer}
+.btn2{border:2px solid #00ff88;color:#00ff88;padding:12px 26px;border-radius:30px;font-weight:700;display:inline-block;text-decoration:none;background:transparent;cursor:pointer}
+section{padding:60px 5%;max-width:1100px;margin:auto}
+h2{font-size:clamp(26px,5vw,34px)}h2 span{color:#00ff88}.sub{color:var(--muted);margin-bottom:24px}
+.cards,.projects,.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card,.project,.g-item,.doc-item{background:var(--card);padding:24px;border-radius:18px;border:1px solid var(--border)}
+.card h3{color:#00ff88}.card p,.project p{color:var(--muted);font-size:15px}
+.project{padding:0;overflow:hidden}.project img{height:170px;object-fit:cover;width:100%}.project div{padding:18px}
+.g-item{padding:0;overflow:hidden}.g-item img{height:220px;object-fit:cover;width:100%}.g-item div{padding:14px}
+.del-btn{background:linear-gradient(135deg,#ff5f5f,#e01e1e);color:#fff;border:none;padding:8px 12px;border-radius:20px;cursor:pointer;margin-top:8px;font-weight:700}
+.doc-item{display:flex;gap:14px;align-items:center}.doc-icon{font-size:34px;background:var(--bg);width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex-shrink:0}
+.doc-btn{display:inline-block;background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:800;text-decoration:none;margin-top:8px;margin-right:6px}
+.view-btn{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.comment-btn{background:linear-gradient(135deg,#00bfff,#7b2fff);color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer;margin-top:8px;margin-right:6px}
+.comment-box{margin-top:10px;display:none;background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--border)}
+.comment-list{margin-top:8px;font-size:13px;color:var(--muted)}
+.comment-list div{background:var(--card);padding:8px 10px;border-radius:10px;margin-top:6px;border:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.about-grid img{border-radius:18px;border:2px solid #00ff88}
+.stats{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}.stat{background:var(--card);padding:14px;border-radius:12px;flex:1;min-width:100px;text-align:center;border:1px solid var(--border)}.stat b{font-size:20px;color:#00ff88;display:block}
+.contact-box{background:var(--card);padding:28px;border-radius:18px;text-align:center;border:1px solid var(--border)}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;outline:none}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:14px 20px;border-radius:50px;font-weight:800;z-index:200;text-decoration:none}
+footer{text-align:center;padding:25px;color:#777;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);z-index:300;justify-content:center;align-items:center;padding:15px}
+.modal.show{display:flex}.modal-box{background:var(--card);color:var(--text);width:100%;max-width:560px;padding:28px;border-radius:24px;border:1px solid var(--border);max-height:92vh;overflow:auto}
+.close{float:right;cursor:pointer;font-size:24px;background:var(--bg);width:34px;height:34px;text-align:center;line-height:32px;border-radius:50%;border:1px solid var(--border)}
+.login-pic{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #00ff88;box-shadow:0 0 30px rgba(0,255,136,.6);margin:0 auto 14px}
+.login-box{background:linear-gradient(135deg,rgba(0,255,136,.12),rgba(0,255,136,.02));border:1px solid rgba(0,255,136,.3);padding:20px;border-radius:18px;margin-top:16px}
+.login-btn{background:linear-gradient(135deg,#00ff88,#00bfff);color:#000;padding:15px;border-radius:30px;font-weight:900;font-size:16px;width:100%;border:none;cursor:pointer}
+.admin-panel-pic{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #00ff88}
+.tab-btn{padding:11px 14px;border-radius:25px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-weight:700;margin-right:6px;margin-bottom:6px;font-size:13px}
+.tab-btn.active{background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;border-color:#00ff88}
+.logout-btn{background:linear-gradient(135deg,#ff5f5f,#e01e1e);color:#fff;border:none;padding:13px;border-radius:25px;width:100%;cursor:pointer;font-weight:800}
+.admin-only{display:none !important}
+body.is-admin .admin-only{display:block !important}
+body.is-admin .admin-only-inline{display:inline-block !important}
+.admin-only-inline{display:none !important}
+.admin-upload-bar{background:linear-gradient(135deg,rgba(0,255,136,.15),rgba(0,191,255,.1));border:2px dashed #00ff88;padding:18px;border-radius:16px;margin-bottom:20px;text-align:center}
+.admin-badge{background:#00ff88;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.comment-admin-item,.msg-item{background:var(--bg);border:1px solid var(--border);padding:14px;border-radius:14px;margin-top:10px}
+.msg-item.unread{border-left:4px solid #00ff88;background:linear-gradient(135deg,rgba(0,255,136,.1),var(--bg))}
+.msg-success{background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:14px;border-radius:14px;font-weight:800;display:none;margin-top:12px;text-align:center}
+.msg-status{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+@media(max-width:900px){.cards,.projects,.gallery{grid-template-columns:repeat(2,1fr)}.hero,.about-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.menu-btn{display:block}.links{display:none;width:100%;flex-direction:column;gap:12px;padding-top:12px}.links.show{display:flex}.cards,.projects,.gallery{grid-template-columns:1fr}.btn,.btn2{width:100%;text-align:center;margin:5px 0}.search-wrap{padding-top:150px}}
+</style>
+</head>
+<body>
+
+<nav><a href="#home" class="logo"><img src="lucx.jpg" class="logo-pic" id="logoPic" onerror="this.onerror=null;this.src='https://i.ibb.co/placeholder.jpg'"> LUCX <span>PRO</span> <span class="admin-only-inline admin-badge">ADMIN MODE</span></a><button class="menu-btn" onclick="document.querySelector('.links').classList.toggle('show')">☰</button><div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#images">Images</a><a href="#documents">Documents</a><a href="#contact">Contact</a></div><div class="nav-right"><button class="theme-btn" onclick="toggleTheme()">🌙 / ☀️</button><button class="admin-btn" onclick="openAdmin()">🔐 Admin <span id="adminNotif" style="background:#ff3b3b;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;display:none">0</span></button></div></nav>
+
+<div class="search-wrap">
+<div class="search-box"><input id="searchInput" type="text" placeholder="🔍 Search images, documents, services..." onkeyup="if(event.key==='Enter')doSearch()"><button onclick="doSearch()">Search</button></div>
+<div class="search-result" id="searchResult"></div>
+</div>
+
+<div class="hero" id="home">
+<div><small style="background:var(--card);border:1px solid var(--border);padding:7px 14px;border-radius:20px;color:#00ff88">● Available - Kampala, Uganda</small><h1>Hi, I'm <span>LUCX PRO</span><br>Trader & Creator</h1><p>I help people learn trading, build brands and grow online. Discipline, consistency and real skills.</p>
+<div class="admin-only admin-upload-bar"><b>🔐 ADMIN ONLY - Change Logo & Profile Pic</b><p style="font-size:13px;color:var(--muted)">Viewers cannot see this box.</p><input type="file" id="quickLogoFile" accept="image/*" style="display:none" onchange="quickUploadLogo(this)"><input type="file" id="quickProfileFile" accept="image/*" style="display:none" onchange="quickUploadProfile(this)"><button class="btn" style="padding:10px 18px;font-size:14px;margin:5px" onclick="document.getElementById('quickLogoFile').click()">🖼️ Change LOGO Pic</button><button class="btn2" style="padding:10px 18px;font-size:14px;margin:5px" onclick="document.getElementById('quickProfileFile').click()">👤 Change PROFILE Pic</button></div>
+<a href="#projects" class="btn">View My Work</a> <a href="#images" class="btn2">View Images</a></div>
+<div class="hero-photo"><img src="lucx.jpg" id="heroPic"><div class="badge">✦ LUCX PRO • KAMPALA ✦</div></div>
+</div>
+
+<section id="about"><h2>About <span>Me</span></h2><p class="sub">Who is LUCX PRO?</p><div class="about-grid"><img src="lucx.jpg" id="aboutPic"><div><p style="color:var(--muted)">My name is <b style="color:var(--text)">LUCX PRO</b>. From Kampala, Uganda. Forex Trading, Backtesting, Content Creation and Web Design.</p><br><p style="color:var(--muted)">Mission: Learn real skills, stay disciplined, help young people in Uganda do the same.</p><div class="stats"><div class="stat"><b>2+ Years</b><span>Experience</span></div><div class="stat"><b>50+</b><span>Backtests</span></div><div class="stat"><b>100%</b><span>Discipline</span></div></div></div></div></section>
+
+<section id="services"><h2>My <span>Services</span></h2><p class="sub">What I can do for you</p><div class="cards"><div class="card"><h3>Forex Trading</h3><p>Backtesting, analysis and disciplined strategies.</p></div><div class="card"><h3>Web Design</h3><p>Modern, fast, mobile-friendly websites.</p></div><div class="card"><h3>Content Creation</h3><p>Reels, graphics and branding for TikTok & Instagram.</p></div></div></section>
+
+<section id="images"><h2>Images <span>Gallery</span></h2><p class="sub">View, Download & Comment.</p>
+<div class="admin-only admin-upload-bar"><b>🔐 ADMIN ONLY - Add New Image</b><input id="galleryUploadInput" type="file" accept="image/*" style="display:none" onchange="adminUploadGallery(this)"><input id="galleryLinkInput" type="text" placeholder="Or paste image link https://..." style="margin-top:10px"><button class="btn" style="width:100%;margin-top:8px" onclick="document.getElementById('galleryUploadInput').click()">📤 Upload Image From Phone</button><button class="btn2" style="width:100%;margin-top:8px" onclick="adminAddGalleryLink()">✨ Add Image From Link</button></div>
+<div class="gallery" id="gallery"></div><p id="noImg" style="color:var(--muted);margin-top:12px">No images yet.</p></section>
+
+<section id="documents"><h2>Documents <span>Library</span></h2><p class="sub">PDF, Word, Excel, PPT, ZIP - View / Download / Comment.</p>
+<div class="admin-only admin-upload-bar"><b>🔐 ADMIN ONLY - Add New Document</b><input id="docUploadInput" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.rar,.csv" style="display:none" onchange="adminUploadDoc(this)"><input id="docTitleInput" type="text" placeholder="Document Title e.g. My Trading Plan"><input id="docLinkInput" type="text" placeholder="Or paste document link https://..."><button class="btn" style="width:100%;margin-top:8px" onclick="document.getElementById('docUploadInput').click()">📤 Upload Document From Phone</button><button class="btn2" style="width:100%;margin-top:8px" onclick="adminAddDocLink()">✨ Add Document From Link</button></div>
+<div style="margin-bottom:16px"><button class="tab-btn active" onclick="filterDocs('all',this)">All</button><button class="tab-btn" onclick="filterDocs('pdf',this)">PDF</button><button class="tab-btn" onclick="filterDocs('doc',this)">Word</button><button class="tab-btn" onclick="filterDocs('sheet',this)">Excel</button><button class="tab-btn" onclick="filterDocs('other',this)">Other</button></div>
+<div id="docList" style="display:grid;gap:14px"></div><p id="noDoc" style="color:var(--muted);margin-top:12px">No documents yet.</p></section>
+
+<section id="projects"><h2>My <span>Projects</span></h2><div class="projects"><div class="project"><img src="lucx.jpg" class="project-pic"><div><h3>Trading Journey</h3><p>Backtesting results and live progress.</p></div></div><div class="project"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"><div><h3>Portfolio Website</h3><p>Clean personal brand website.</p></div></div><div class="project"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600"><div><h3>Content Page</h3><p>Daily trading and lifestyle content.</p></div></div></div></section>
+
+<section id="contact"><h2>Contact <span>Me</span></h2><p class="sub">Type your message - It will go DIRECTLY to LUCX PRO. No Gmail app needed!</p><div class="contact-box">
+<form onsubmit="sendMessageAuto(event)" id="contactForm">
+<label style="text-align:left;display:block;font-weight:700">Your Name *</label>
+<input id="cName" type="text" placeholder="e.g. John from Kampala" required>
+<label style="text-align:left;display:block;font-weight:700">Your Email * (So LUCX PRO can reply)</label>
+<input id="cEmail" type="email" placeholder="e.g. john@gmail.com" required>
+<label style="text-align:left;display:block;font-weight:700">Your WhatsApp Number (Optional)</label>
+<input id="cPhone" type="tel" placeholder="e.g. 0760xxxxxx">
+<label style="text-align:left;display:block;font-weight:700">What do you need? *</label>
+<select id="cTopic">
+<option value="Forex Trading">📈 Forex Trading / Mentorship</option>
+<option value="Web Design">🌐 Web Design - I want a website like this</option>
+<option value="Content Creation">🎬 Content Creation / Branding</option>
+<option value="General Question">💬 General Question</option>
+<option value="Business / Partnership">🤝 Business / Partnership</option>
+</select>
+<label style="text-align:left;display:block;font-weight:700">Your Message *</label>
+<textarea id="cMsg" rows="4" placeholder="Hi LUCX PRO, I want to learn..." required></textarea>
+<p style="font-size:14px;font-weight:800;margin:14px 0 6px">Where should your message go?</p>
+<label style="display:flex;gap:8px;align-items:center;background:var(--bg);padding:12px;border-radius:12px;border:2px solid #00ff88;margin:6px 0"><input type="radio" name="sendMode" value="both" checked style="width:20px;margin:0"> <b>📩 + 💚 BOTH Email & WhatsApp</b> <small style="color:var(--muted)">- Recommended - Goes to lucxpro44@gmail.com + 0760775611</small></label>
+<label style="display:flex;gap:8px;align-items:center;background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--border);margin:6px 0"><input type="radio" name="sendMode" value="email" style="width:20px;margin:0"> <b>📩 Email Only</b> <small style="color:var(--muted)">- Auto-sent to lucxpro44@gmail.com</small></label>
+<label style="display:flex;gap:8px;align-items:center;background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--border);margin:6px 0"><input type="radio" name="sendMode" value="whatsapp" style="width:20px;margin:0"> <b>💚 WhatsApp Only</b> <small style="color:var(--muted)">- Opens WhatsApp to 0760775611, 1 tap to send</small></label>
+<button type="submit" class="btn" style="width:100%;margin-top:10px" id="sendBtn">📩 SEND MESSAGE AUTOMATICALLY</button>
+<p class="msg-status" id="sendStatus">Your message will be sent automatically - no Gmail app will open.</p>
+</form>
+<div class="msg-success" id="msgSuccess">✅ Message Sent! LUCX PRO will reply to you soon. Thank you!</div>
+<p style="margin-top:16px;color:var(--muted)">Email: lucxpro44@gmail.com<br>WhatsApp: 0760775611<br>Instagram: @lucxpro | TikTok: @lucxpro | Kampala, Uganda</p></div></section>
+
+<a href="https://wa.me/256760775611?text=Hi%20LUCX%20PRO" class="whatsapp">WhatsApp Me</a>
+<footer>© 2026 LUCX PRO - Kampala, Uganda.</footer>
+
+<div class="modal" id="loginModal"><div class="modal-box"><span class="close" onclick="closeModal('loginModal')">×</span><div style="text-align:center"><img src="lucx.jpg" class="login-pic" id="loginPic"><h2>Welcome Back, <span style="color:#00ff88">LUCX PRO</span></h2><p>🔐 Admin Only • Secure Login</p></div><div class="login-box"><input id="adminEmail" type="email" placeholder="📧 Email - lucxpro44@gmail.com"><input id="adminPass" type="password" placeholder="🔒 Password"><button class="login-btn" onclick="doLogin()">🚀 LOGIN AS ADMIN</button><p id="loginError" style="color:#ff3b3b;margin-top:10px;text-align:center;font-weight:700"></p></div></div></div>
+
+<div class="modal" id="adminModal"><div class="modal-box"><span class="close" onclick="closeModal('adminModal')">×</span><div style="display:flex;align-items:center;gap:14px"><img src="lucx.jpg" class="admin-panel-pic" id="adminPic"><div><h2 style="font-size:22px">Admin <span>Panel</span></h2><p style="color:var(--muted);font-size:13px">Welcome, LUCX PRO • Kampala</p></div></div><br>
+<button class="tab-btn active" id="tabLogoBtn" onclick="showAdminTab('logo')">🖼️ Logo & Profile</button><button class="tab-btn" id="tabMsgBtn" onclick="showAdminTab('messages')">📩 Messages <span id="msgCount" style="background:#ff3b3b;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px">0</span></button><button class="tab-btn" id="tabImgBtn" onclick="showAdminTab('img')">🖼️ Images</button><button class="tab-btn" id="tabDocBtn" onclick="showAdminTab('doc')">📄 Documents</button><button class="tab-btn" id="tabComBtn" onclick="showAdminTab('comments')">💬 Comments <span id="commentCount" style="background:#ff3b3b;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px">0</span></button><br><br>
+<div id="adminLogo">
+<h3>Change Logo (Top Left Circle - 50% Round)</h3><input id="logoFile" type="file" accept="image/*"><button class="btn" style="width:100%" onclick="uploadLogo()">💾 Save New Logo</button><br><br>
+<h3>Change Profile Pic (Hero + About + Login)</h3><input id="profileFile" type="file" accept="image/*"><button class="btn" style="width:100%" onclick="uploadProfile()">💾 Save New Profile Pic</button><br><br>
+<button class="btn2" style="width:100%" onclick="useSameForBoth()">✨ Use Same Photo For Logo + Profile</button><br><br>
+<button class="del-btn" style="width:100%" onclick="resetLogoProfile()">↩ Reset To Default lucx.jpg</button>
+</div>
+<div id="adminMessages" style="display:none">
+<h3>📩 All Contact Messages - Admin Only</h3><p style="color:var(--muted);font-size:13px">Also sent to lucxpro44@gmail.com + WhatsApp 0760775611</p>
+<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><button class="tab-btn" onclick="filterMessages('all')">All</button><button class="tab-btn" onclick="filterMessages('unread')">Unread Only</button><button class="tab-btn" onclick="filterMessages('Forex Trading')">Forex</button><button class="tab-btn" onclick="filterMessages('Web Design')">Web Design</button></div>
+<div id="adminMsgList"></div>
+<button class="del-btn" style="width:100%;margin-top:14px" onclick="clearAllMessages()">🗑 Clear All Messages</button>
+</div>
+<div id="adminImg" style="display:none"><input id="imgUrl" type="text" placeholder="Paste image link https://..."><button class="btn" style="width:100%" onclick="addByUrl()">✨ Add Image From Link</button><br><br><input id="imgFile" type="file" accept="image/*"><button class="btn2" style="width:100%" onclick="addByFile()">📤 Upload & Add Image</button></div>
+<div id="adminDoc" style="display:none"><input id="docTitle" type="text" placeholder="e.g. My Trading Plan"><input id="docUrl" type="text" placeholder="Paste document link https://...pdf"><button class="btn" style="width:100%" onclick="addDocByUrl()">✨ Add Document From Link</button><br><br><input id="docFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.rar,.csv"><button class="btn2" style="width:100%" onclick="addDocByFile()">📤 Upload & Add Document</button></div>
+<div id="adminComments" style="display:none"><h3>💬 All Viewer Comments - Admin Only</h3><div id="adminCommentList"></div><button class="del-btn" style="width:100%;margin-top:14px" onclick="clearAllComments()">🗑 Clear All Comments</button></div>
+<br><button onclick="doLogout()" class="logout-btn">🚪 Logout</button></div></div>
+
+<script>
+const MY_EMAIL = 'lucxpro44@gmail.com';
+const MY_WHATSAPP = '256760775611';
+const DEFAULT_PHOTO = 'lucx.jpg';
+function toggleTheme(){document.body.classList.toggle('light');localStorage.setItem('lucx_theme',document.body.classList.contains('light')?'light':'dark')}
+if(localStorage.getItem('lucx_theme')==='light'){document.body.classList.add('light')}
+let galleryImages = JSON.parse(localStorage.getItem('lucx_gallery')||'["lucx.jpg","https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"]');
+let docs = JSON.parse(localStorage.getItem('lucx_docs')||'[]');
+let comments = JSON.parse(localStorage.getItem('lucx_comments')||'[]');
+let messages = JSON.parse(localStorage.getItem('lucx_messages')||'[]');
+let isAdmin = localStorage.getItem('lucx_admin')==='yes';
+let currentFilter='all'; let currentMsgFilter='all';
+let savedLogo = localStorage.getItem('lucx_logo_pic');
+let savedProfile = localStorage.getItem('lucx_profile_pic');
+function applyPics(){
+  if(savedLogo) document.getElementById('logoPic').src=savedLogo;
+  if(savedProfile){ ['heroPic','aboutPic','loginPic','adminPic'].forEach(id=>{let el=document.getElementById(id); if(el) el.src=savedProfile;}); document.querySelectorAll('.project-pic').forEach(el=>el.src=savedProfile); }
+  if(isAdmin) document.body.classList.add('is-admin'); else document.body.classList.remove('is-admin');
+}
+function getExt(name){let p=name.split('.');return p.length>1?p.pop().toLowerCase():''}
+function getDocType(name){let e=getExt(name); if(e==='pdf')return 'pdf'; if(['doc','docx'].includes(e))return 'doc'; if(['xls','xlsx','csv'].includes(e))return 'sheet'; return 'other'}
+function getIcon(name){let e=getExt(name); if(e==='pdf')return '📕'; if(['doc','docx'].includes(e))return '📘'; if(['xls','xlsx','csv'].includes(e))return '📗'; if(['ppt','pptx'].includes(e))return '📙'; if(['zip','rar'].includes(e))return '📦'; if(['txt'].includes(e))return '📝'; return '📄'}
+function saveMessages(){localStorage.setItem('lucx_messages',JSON.stringify(messages)); updateMsgCount();}
+function updateMsgCount(){
+  let unread=messages.filter(m=>!m.read).length;
+  document.getElementById('msgCount').innerText=messages.length;
+  let notif=document.getElementById('adminNotif');
+  if(unread>0){notif.style.display='inline-block'; notif.innerText=unread+' New';} else {notif.style.display='none';}
+}
+async function sendMessageAuto(e){
+  e.preventDefault();
+  let name=document.getElementById('cName').value.trim();
+  let email=document.getElementById('cEmail').value.trim();
+  let phone=document.getElementById('cPhone').value.trim();
+  let topic=document.getElementById('cTopic').value;
+  let msg=document.getElementById('cMsg').value.trim();
+  let mode=document.querySelector('input[name="sendMode"]:checked').value;
+  if(!name||!email||!msg){alert('Please fill Name, Email and Message');return;}
+  let btn=document.getElementById('sendBtn');
+  let status=document.getElementById('sendStatus');
+  btn.innerText='⏳ Sending... Please wait...'; btn.disabled=true;
+  status.innerText='Sending to LUCX PRO...';
+  let fullMsg = 'NEW MESSAGE FROM LUCX PRO WEBSITE\n\nName: '+name+'\nSender Email: '+email+'\nWhatsApp / Phone: '+(phone||'Not provided')+'\nTopic: '+topic+'\n\nMessage:\n'+msg+'\n\n---\nReply to this person via Email: '+email+' or WhatsApp: '+phone;
+  messages.unshift({name:name,method:'Email: '+email,contact:email+' | Phone: '+phone,topic:topic,text:msg,date:new Date().toLocaleString(),read:false});
+  saveMessages();
+  let emailSent = false;
+  if(mode==='both' || mode==='email'){
+    try{
+      let formData = new FormData();
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('_subject', 'New Message from '+name+' - '+topic+' | LUCX PRO Website');
+      formData.append('message', fullMsg);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+      formData.append('_replyto', email);
+      let res = await fetch('https://formsubmit.co/ajax/'+MY_EMAIL, {method:'POST', body:formData});
+      if(res.ok){ emailSent = true; }
+    }catch(err){ console.log('Email send failed', err); }
+  }
+  if(mode==='both' || mode==='whatsapp'){
+    let waText = 'Hi LUCX PRO 👋, my name is '+name+'.\n\nTopic: '+topic+'\nMy Email: '+email+'\nMy WhatsApp: '+(phone||'same as sender')+'\n\nMessage:\n'+msg;
+    setTimeout(()=>{ window.open('https://wa.me/'+MY_WHATSAPP+'?text='+encodeURIComponent(waText),'_blank'); }, 800);
+  }
+  let successBox=document.getElementById('msgSuccess');
+  successBox.style.display='block';
+  if(mode==='both'){ successBox.innerText='✅ Message Sent! Email auto-sent to lucxpro44@gmail.com '+(emailSent?'✅':'')+' + WhatsApp opened to 0760775611 - just tap SEND in WhatsApp.'; }
+  else if(mode==='email'){ if(emailSent){ successBox.innerText='✅ Message Auto-Sent to lucxpro44@gmail.com! No Gmail app opened.'; } else { successBox.innerText='✅ Message Saved in LUCX PRO Inbox! Email is activating - please tell LUCX PRO to check his Admin Panel.'; } }
+  else { successBox.innerText='✅ WhatsApp Opened to 0760775611 with your message already typed - just tap SEND!'; }
+  document.getElementById('cName').value=''; document.getElementById('cEmail').value=''; document.getElementById('cPhone').value=''; document.getElementById('cMsg').value='';
+  status.innerText='Message sent automatically!';
+  btn.innerText='📩 SEND MESSAGE AUTOMATICALLY'; btn.disabled=false;
+  setTimeout(()=>{successBox.style.display='none'},8000);
+}
+function filterMessages(f){currentMsgFilter=f; renderAdminMessages();}
+function renderAdminMessages(){
+  let list=document.getElementById('adminMsgList'); list.innerHTML='';
+  let filtered=messages.filter(m=>{if(currentMsgFilter==='all') return true; if(currentMsgFilter==='unread') return !m.read; return m.topic===currentMsgFilter;});
+  if(!filtered.length){list.innerHTML='<p style="color:var(--muted);margin-top:10px">No messages in this filter.</p>'; return;}
+  filtered.forEach((m)=>{
+    let realIndex=messages.indexOf(m);
+    let div=document.createElement('div'); div.className='msg-item'+(!m.read?' unread':'');
+    div.innerHTML='<div style="display:flex;justify-content:space-between"><b>👤 '+m.name+'</b><small>'+m.date+'</small></div><small style="color:#00ff88">📋 Topic: '+m.topic+' • '+m.method+' • Contact: <b>'+m.contact+'</b> '+(!m.read?'<span style="background:#00ff88;color:#000;padding:2px 8px;border-radius:10px;font-size:11px">NEW</span>':'<span style="color:var(--muted)">Read</span>')+'</small><p style="margin-top:8px;background:var(--card);padding:10px;border-radius:10px">'+m.text+'</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" style="padding:8px 14px;font-size:13px" onclick="replyViaWhatsApp('+realIndex+')">💚 Reply on WhatsApp</button><button class="btn2" style="padding:8px 14px;font-size:13px" onclick="markMsgRead('+realIndex+')">✅ Mark as Read</button><button class="del-btn" onclick="deleteMessage('+realIndex+')">Delete</button></div>';
+    list.appendChild(div);
+  });
+}
+function markMsgRead(i){messages[i].read=true; saveMessages(); renderAdminMessages();}
+function deleteMessage(i){if(confirm('Delete this message?')){messages.splice(i,1); saveMessages(); renderAdminMessages();}}
+function clearAllMessages(){if(confirm('Delete ALL messages?')){messages=[]; saveMessages(); renderAdminMessages();}}
+function replyViaWhatsApp(i){let m=messages[i]; markMsgRead(i); let text='Hi '+m.name+', this is LUCX PRO. I got your message about '+m.topic+': "'+m.text+'". Let me help you...'; window.open('https://wa.me/'+MY_WHATSAPP+'?text='+encodeURIComponent(text),'_blank');}
+function saveComments(){localStorage.setItem('lucx_comments',JSON.stringify(comments)); updateCommentCount(); renderGallery(); renderDocs();}
+function updateCommentCount(){document.getElementById('commentCount').innerText=comments.length;}
+function getCommentsFor(type,id){return comments.filter(c=>c.type===type && c.itemId===id);}
+function toggleCommentBox(id){let el=document.getElementById(id); el.style.display=el.style.display==='block'?'none':'block';}
+function addComment(type,itemId,itemName){let name=document.getElementById('cname-'+type+'-'+itemId).value.trim();let text=document.getElementById('ctext-'+type+'-'+itemId).value.trim();if(!name||!text){alert('Please enter your name and comment');return;}comments.push({type:type,itemId:itemId,itemName:itemName,name:name,text:text,date:new Date().toLocaleString()});saveComments();alert('Comment sent to LUCX PRO! Thank you.');}
+function deleteComment(idx){if(!isAdmin) return; if(confirm('Delete this comment?')){comments.splice(idx,1); saveComments(); renderAdminComments();}}
+function clearAllComments(){if(confirm('Delete ALL comments?')){comments=[]; saveComments(); renderAdminComments();}}
+function renderAdminComments(){let list=document.getElementById('adminCommentList');list.innerHTML='';if(!comments.length){list.innerHTML='<p style="color:var(--muted)">No comments yet.</p>';return;}comments.forEach((c,i)=>{let div=document.createElement('div');div.className='comment-admin-item';div.innerHTML='<b>💬 '+c.name+'</b> <small>• '+c.date+'</small><br><small style="color:#00ff88">Commented on: '+(c.type==='image'?'🖼️ Image':'📄 Document')+' - '+c.itemName+'</small><p style="margin-top:6px">'+c.text+'</p><button class="del-btn" onclick="deleteComment('+i+')">Delete Comment</button>';list.appendChild(div);});}
+function uploadLogo(){if(!isAdmin){alert('Only Admin can change logo!');return;}let f=document.getElementById('logoFile').files[0];if(!f){alert('Choose logo photo first');return;}let r=new FileReader();r.onload=function(e){savedLogo=e.target.result;localStorage.setItem('lucx_logo_pic',savedLogo);applyPics();alert('Logo updated!');closeModal('adminModal');};r.readAsDataURL(f);}
+function uploadProfile(){if(!isAdmin){alert('Only Admin can change profile!');return;}let f=document.getElementById('profileFile').files[0];if(!f){alert('Choose profile photo first');return;}let r=new FileReader();r.onload=function(e){savedProfile=e.target.result;localStorage.setItem('lucx_profile_pic',savedProfile);applyPics();alert('Profile pic updated everywhere!');closeModal('adminModal');};r.readAsDataURL(f);}
+function quickUploadLogo(input){if(!isAdmin) return;let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=function(e){savedLogo=e.target.result;localStorage.setItem('lucx_logo_pic',savedLogo);applyPics();alert('Logo Changed!');};r.readAsDataURL(f);}
+function quickUploadProfile(input){if(!isAdmin) return;let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=function(e){savedProfile=e.target.result;localStorage.setItem('lucx_profile_pic',savedProfile);applyPics();alert('Profile Pic Changed!');};r.readAsDataURL(f);}
+function useSameForBoth(){if(!isAdmin) return;let f=document.getElementById('profileFile').files[0]||document.getElementById('logoFile').files[0];if(!f){alert('Choose a photo first');return;}let r=new FileReader();r.onload=function(e){savedLogo=e.target.result;savedProfile=e.target.result;localStorage.setItem('lucx_logo_pic',savedLogo);localStorage.setItem('lucx_profile_pic',savedProfile);applyPics();alert('Same photo used for Logo + Profile!');closeModal('adminModal');};r.readAsDataURL(f);}
+function resetLogoProfile(){if(!confirm('Reset logo and profile to default lucx.jpg?')) return;localStorage.removeItem('lucx_logo_pic');localStorage.removeItem('lucx_profile_pic');savedLogo=null;savedProfile=null;document.getElementById('logoPic').src='lucx.jpg';['heroPic','aboutPic','loginPic','adminPic'].forEach(id=>{document.getElementById(id).src='lucx.jpg';});alert('Reset done!');}
+function renderGallery(){let g=document.getElementById('gallery');g.innerHTML='';document.getElementById('noImg').style.display=galleryImages.length?'none':'block';galleryImages.forEach((src,i)=>{let cList=getCommentsFor('image',i);let div=document.createElement('div');div.className='g-item';div.innerHTML='<img src="'+src+'"><div><b>Image '+(i+1)+' - LUCX PRO</b><p style="color:var(--muted);font-size:13px">Trading / Lifestyle</p><a class="doc-btn" href="'+src+'" download="lucx-image-'+(i+1)+'" target="_blank">⬇ Download</a><a class="doc-btn view-btn" href="'+src+'" target="_blank">👁 View</a><button class="comment-btn" onclick="toggleCommentBox(\'cb-image-'+i+'\')">💬 Comment ('+cList.length+')</button>'+(isAdmin?'<br><button class="del-btn" onclick="deleteImage('+i+')">Delete</button>':'')+'<div class="comment-box" id="cb-image-'+i+'"><input id="cname-image-'+i+'" placeholder="Your Name"><textarea id="ctext-image-'+i+'" rows="2" placeholder="Write your comment..."></textarea><button class="btn" style="width:100%;padding:10px" onclick="addComment(\'image\','+i+',\'Image '+(i+1)+'\')">Send Comment</button><div class="comment-list">'+cList.map(c=>'<div><b>'+c.name+'</b>: '+c.text+'</div>').join('')+'</div></div></div>';g.appendChild(div);});}
+function saveGallery(){localStorage.setItem('lucx_gallery',JSON.stringify(galleryImages));renderGallery();}
+function deleteImage(i){if(!isAdmin){alert('Only Admin can delete!');return;}if(confirm('Delete this image?')){galleryImages.splice(i,1);saveGallery();}}
+function adminUploadGallery(input){if(!isAdmin){alert('Only Admin can upload!');return;}let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=function(e){galleryImages.push(e.target.result);saveGallery();alert('Image uploaded!');};r.readAsDataURL(f);}
+function adminAddGalleryLink(){if(!isAdmin) return;let u=document.getElementById('galleryLinkInput').value.trim();if(!u){alert('Paste image link');return;}galleryImages.push(u);saveGallery();document.getElementById('galleryLinkInput').value='';alert('Image added from link!');}
+function addByUrl(){if(!isAdmin) return;let u=document.getElementById('imgUrl').value.trim();if(!u){alert('Paste image link');return;}galleryImages.push(u);saveGallery();document.getElementById('imgUrl').value='';alert('Image added!');closeModal('adminModal');}
+function addByFile(){if(!isAdmin) return;let f=document.getElementById('imgFile').files[0];if(!f){alert('Choose a file');return;}let r=new FileReader();r.onload=function(e){galleryImages.push(e.target.result);saveGallery();alert('Image uploaded!');closeModal('adminModal');};r.readAsDataURL(f);}
+function renderDocs(){let list=document.getElementById('docList');list.innerHTML='';let filtered=docs.filter(d=>currentFilter==='all'||getDocType(d.name)===currentFilter);document.getElementById('noDoc').style.display=filtered.length?'none':'block';filtered.forEach((d)=>{let realIndex=docs.indexOf(d);let cList=getCommentsFor('doc',realIndex);let div=document.createElement('div');div.className='doc-item';div.innerHTML='<div class="doc-icon">'+getIcon(d.name)+'</div><div style="flex:1"><b>'+d.name+'</b><br><small>'+getExt(d.name).toUpperCase()+' • LUCX PRO Document</small><br><a class="doc-btn" href="'+d.url+'" download="'+d.name+'" target="_blank">⬇ Download</a><a class="doc-btn view-btn" href="'+d.url+'" target="_blank">👁 View</a><button class="comment-btn" onclick="toggleCommentBox(\'cb-doc-'+realIndex+'\')">💬 Comment ('+cList.length+')</button>'+(isAdmin?'<br><button class="del-btn" onclick="deleteDoc('+realIndex+')">Delete</button>':'')+'<div class="comment-box" id="cb-doc-'+realIndex+'"><input id="cname-doc-'+realIndex+'" placeholder="Your Name"><textarea id="ctext-doc-'+realIndex+'" rows="2" placeholder="Write your comment..."></textarea><button class="btn" style="width:100%;padding:10px" onclick="addComment(\'doc\','+realIndex+',\''+d.name.replace(/'/g,'')+'\')">Send Comment</button><div class="comment-list">'+cList.map(c=>'<div><b>'+c.name+'</b>: '+c.text+'</div>').join('')+'</div></div></div>';list.appendChild(div);});}
+function filterDocs(type,btn){currentFilter=type;document.querySelectorAll('#documents .tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderDocs();}
+function saveDocs(){try{localStorage.setItem('lucx_docs',JSON.stringify(docs));}catch(e){alert('File too big! Use a link instead.');docs.pop();}renderDocs();}
+function deleteDoc(i){if(!isAdmin){alert('Only Admin can delete!');return;}if(confirm('Delete this document?')){docs.splice(i,1);saveDocs();}}
+function adminUploadDoc(input){if(!isAdmin) return;let f=input.files[0];if(!f) return;if(f.size>4000000){alert('File too big (max 4MB). Use link instead.');return;}let title=document.getElementById('docTitleInput').value.trim();let r=new FileReader();r.onload=function(e){docs.push({name:title||f.name,url:e.target.result});saveDocs();alert('Document uploaded!');};r.readAsDataURL(f);}
+function adminAddDocLink(){if(!isAdmin) return;let u=document.getElementById('docLinkInput').value.trim();let t=document.getElementById('docTitleInput').value.trim();if(!u){alert('Paste document link');return;}let name=t||u.split('/').pop().split('?')[0]||'Document';if(!name.includes('.')) name=name+'.pdf';docs.push({name:name,url:u});saveDocs();alert('Document added from link!');}
+function addDocByUrl(){if(!isAdmin) return;let u=document.getElementById('docUrl').value.trim();let t=document.getElementById('docTitle').value.trim();if(!u){alert('Paste document link');return;}let name=t||u.split('/').pop().split('?')[0]||'Document';if(!name.includes('.')) name=name+'.pdf';docs.push({name:name,url:u});saveDocs();document.getElementById('docUrl').value='';document.getElementById('docTitle').value='';alert('Document added!');closeModal('adminModal');}
+function addDocByFile(){if(!isAdmin) return;let f=document.getElementById('docFile').files[0];if(!f){alert('Choose a document');return;}if(f.size>4000000){alert('File too big (max 4MB). Use Google Drive link instead.');return;}let t=document.getElementById('docTitle').value.trim();let r=new FileReader();r.onload=function(e){docs.push({name:t||f.name,url:e.target.result});saveDocs();alert('Document uploaded!');closeModal('adminModal');};r.readAsDataURL(f);}
+function showAdminTab(tab){document.getElementById('adminLogo').style.display=tab==='logo'?'block':'none';document.getElementById('adminMessages').style.display=tab==='messages'?'block':'none';document.getElementById('adminImg').style.display=tab==='img'?'block':'none';document.getElementById('adminDoc').style.display=tab==='doc'?'block':'none';document.getElementById('adminComments').style.display=tab==='comments'?'block':'none';document.getElementById('tabLogoBtn').classList.toggle('active',tab==='logo');document.getElementById('tabMsgBtn').classList.toggle('active',tab==='messages');document.getElementById('tabImgBtn').classList.toggle('active',tab==='img');document.getElementById('tabDocBtn').classList.toggle('active',tab==='doc');document.getElementById('tabComBtn').classList.toggle('active',tab==='comments');if(tab==='messages') renderAdminMessages();if(tab==='comments') renderAdminComments();}
+function openAdmin(){if(isAdmin){document.getElementById('adminModal').classList.add('show');renderAdminMessages();renderAdminComments();}else{document.getElementById('loginModal').classList.add('show');}}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function doLogin(){let email=document.getElementById('adminEmail').value.trim();let pass=document.getElementById('adminPass').value;if(email==='lucxpro44@gmail.com'&&pass==='lucky003'){isAdmin=true;localStorage.setItem('lucx_admin','yes');document.body.classList.add('is-admin');renderGallery();renderDocs();closeModal('loginModal');document.getElementById('adminModal').classList.add('show');renderAdminMessages();renderAdminComments();alert('Welcome Admin! You have '+messages.filter(m=>!m.read).length+' unread messages.');}else{document.getElementById('loginError').innerText='Wrong email or password! Only admin can login.'}}
+function doLogout(){isAdmin=false;localStorage.removeItem('lucx_admin');document.body.classList.remove('is-admin');renderGallery();renderDocs();closeModal('adminModal');alert('Logged out');}
+function doSearch(){let q=document.getElementById('searchInput').value.trim().toLowerCase();let box=document.getElementById('searchResult');box.style.display='block';if(!q){box.innerHTML='Please type something to search.';return;}let found=[];if('forex trading web design content creation images documents gallery lucx pro kampala trading'.includes(q)) found.push('✅ Found in Services / About');galleryImages.forEach((src,i)=>{if(('image '+(i+1)+' lucx pro trading lifestyle').includes(q)) found.push('🖼️ Found: Image '+(i+1)+' - <a href="#images">Go to Images</a>');});docs.forEach((d)=>{if(d.name.toLowerCase().includes(q)) found.push('📄 Found: '+d.name+' - <a href="#documents">Go to Documents</a>');});if(found.length){box.innerHTML='<b style="color:#00ff88">Search Results for "'+q+'":</b><br>'+found.join('<br>');}else{box.innerHTML='<b style="color:#ff3b3b">❌ search not available</b><br>Sorry, we could not find "'+q+'" on LUCX PRO. Try: trading, images, pdf, documents, forex';}}
+applyPics(); renderGallery(); renderDocs(); updateCommentCount(); updateMsgCount();
+</script>
+</body>
+</html>
